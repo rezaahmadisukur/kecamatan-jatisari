@@ -1,26 +1,333 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * ============================================================================
+ * DESIGN TOKENS: sumber kebenaran untuk nilai desain (warna, font, radius, spasi).
+ * Referensi dokumen: docs/design/design.md (Xbox design system)
+ *
+ * ATURAN SINKRONISASI (jaga file ini dan design.md tetap sama):
+ *   frontmatter colors.<key>      ->  --color-<key>
+ *   frontmatter rounded.<key>     ->  --radius-<key>
+ *   frontmatter spacing.<key>     ->  --spacing-<key>
+ *   frontmatter typography.<key>  ->  --text-<key> (+ --line-height, --letter-spacing, --font-weight)
+ *   frontmatter components.<key>  ->  class .<key> di @layer components
+ *
+ * Jangan menulis nilai hex/px langsung di komponen. Pakai variabel atau utility
+ * Tailwind turunannya (bg-primary, text-on-dark, rounded-full, p-lg, text-body-lg, ...).
+ * Jika mengubah nilai di sini, ubah juga di design.md (dan sebaliknya).
+ * ============================================================================
+ */
+
+@theme static {
+  /* Kosongkan namespace bawaan Tailwind agar hanya token desain yang tersedia. */
+  --color-*: initial;
+  --radius-*: initial;
+  --breakpoint-*: initial;
+
+  /* ---------- colors ---------- */
+  --color-primary: #107c10;
+  --color-primary-deep: #054b16;
+  --color-game-pass: #9bf00b;
+  --color-on-game-pass: #054b16;
+  --color-canvas-dark: #171717;
+  --color-canvas-black: #000000;
+  --color-surface-dark-soft: #262626;
+  --color-surface-dark-mid: #333333;
+  --color-ink: #000000;
+  --color-ink-mid: #505050;
+  --color-ink-muted: #616161;
+  --color-ink-deep: #333333;
+  --color-on-dark: #ffffff;
+  --color-hairline-light: #e6e6e6;
+  --color-surface-light: #f2f2f2;
+  --color-alert-bg: #ffd800;
+  --color-alert-text: #000000;
+  --color-overlay: rgba(0, 0, 0, 0.6);
+  --color-overlay-hover: rgba(0, 0, 0, 0.8);
+  --color-bootstrap-blue: #0067b8;
+  --color-bootstrap-red: #dc3545;
+  --color-bootstrap-orange: #d83b01;
+  --color-bootstrap-yellow: #ffb900;
+  --color-bootstrap-purple: #8661c5;
+  --color-bootstrap-teal: #008575;
+  --color-bootstrap-cyan: #30e5d0;
+  --color-bootstrap-pink: #e83e8c;
+  --color-bootstrap-indigo: #243a5e;
+  --color-bootstrap-info: #d2d2d2;
+  --color-canvas-light: #ffffff;
+  --color-surface-elevated: #f2f2f2;
+  --color-surface-raised: #e6e6e6;
+  --color-on-light: #000000;
+
+  /* ---------- font families ---------- */
+  --font-sans: "Segoe UI", SegoeUI, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-cta: SegoeProBlack, "Segoe UI", SegoeUI, Helvetica, Arial, sans-serif;
+
+  /* ---------- typography (ukuran, tinggi baris, tracking, bobot) ---------- */
+  --text-display-xl: 62px;
+  --text-display-xl--line-height: 72px;
+  --text-display-xl--letter-spacing: -0.62px;
+  --text-display-xl--font-weight: 700;
+
+  --text-display-lg: 46px;
+  --text-display-lg--line-height: 56px;
+  --text-display-lg--letter-spacing: -0.46px;
+  --text-display-lg--font-weight: 700;
+
+  --text-display-md: 34px;
+  --text-display-md--line-height: 40px;
+  --text-display-md--letter-spacing: 0px;
+  --text-display-md--font-weight: 400;
+
+  --text-heading-lg: 24px;
+  --text-heading-lg--line-height: 30px;
+  --text-heading-lg--letter-spacing: 0px;
+  --text-heading-lg--font-weight: 700;
+
+  --text-body-lg: 20px;
+  --text-body-lg--line-height: 24px;
+  --text-body-lg--letter-spacing: 0px;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 18px;
+  --text-body-md--line-height: 24px;
+  --text-body-md--letter-spacing: 0px;
+  --text-body-md--font-weight: 400;
+
+  --text-body-sm: 15px;
+  --text-body-sm--line-height: 20px;
+  --text-body-sm--letter-spacing: 0px;
+  --text-body-sm--font-weight: 400;
+
+  --text-body-xs: 13px;
+  --text-body-xs--line-height: 19.5px;
+  --text-body-xs--letter-spacing: 0px;
+  --text-body-xs--font-weight: 400;
+
+  --text-meta-xs: 11px;
+  --text-meta-xs--line-height: 16px;
+  --text-meta-xs--letter-spacing: 0px;
+  --text-meta-xs--font-weight: 400;
+
+  --text-eyebrow-bold: 13px;
+  --text-eyebrow-bold--line-height: 16px;
+  --text-eyebrow-bold--letter-spacing: 0.975px;
+  --text-eyebrow-bold--font-weight: 700;
+
+  --text-cta-black: 15px;
+  --text-cta-black--line-height: 18.5px;
+  --text-cta-black--letter-spacing: 0px;
+  --text-cta-black--font-weight: 900;
+
+  --text-eyebrow-black: 15px;
+  --text-eyebrow-black--line-height: 23px;
+  --text-eyebrow-black--letter-spacing: 0px;
+  --text-eyebrow-black--font-weight: 600;
+
+  /* ---------- radius ---------- */
+  --radius-none: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-full: 50%;
+
+  /* ---------- spacing ---------- */
+  --spacing-xxs: 2px;
+  --spacing-xs: 4px;
+  --spacing-sm: 5px;
+  --spacing-md: 8px;
+  --spacing-base: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 36px;
+  --spacing-2xl: 43.2px;
+  --spacing-3xl: 72px;
+
+  /* ---------- breakpoints ---------- */
+  --breakpoint-sm: 540px;
+  --breakpoint-md: 860px;
+  --breakpoint-lg: 1084px;
+  --breakpoint-xl: 1400px;
 }
 
+/* Alias runtime: nilainya merujuk variabel yang dibuat next/font di layout.tsx. */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Alias semantik: ubah di sini untuk mengganti kanvas dan teks bawaan seluruh situs. */
+:root {
+  --background: var(--color-canvas-light);
+  --foreground: var(--color-on-light);
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    background-color: #ffffff;
+    background: var(--color-canvas-light);
+  }
+
+  body {
+    background-color: #ffffff;
+    background: var(--color-canvas-light);
+    color: var(--color-on-light);
+    font-family: var(--font-sans);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/*
+ * ============================================================================
+ * COMPONENTS: satu class per key di frontmatter components (design.md).
+ * Nilai warna, font, radius, dan spasi hanya merujuk token di atas.
+ * ============================================================================
+ */
+@layer components {
+  .top-nav {
+    @apply bg-canvas-light text-on-light text-meta-xs;
+    border-radius: var(--radius-none);
+    padding: 0 var(--spacing-lg);
+    height: 48px;
+    border: 0;
+    border-bottom: 1px solid var(--color-hairline-light);
+  }
+
+  .nav-link {
+    @apply bg-transparent text-ink-muted text-meta-xs;
+    border-radius: var(--radius-none);
+    padding: 0 12px;
+    height: 16px;
+    text-decoration: none;
+  }
+
+  .button-primary,
+  .button-secondary,
+  .button-tertiary {
+    @apply font-cta text-cta-black uppercase;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 32px;
+    border-radius: var(--radius-none);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 200ms, color 200ms;
+  }
+
+  .button-primary {
+    @apply bg-game-pass text-on-game-pass;
+    padding: var(--spacing-sm) 20px var(--spacing-sm) 22px;
+    border: 0;
+  }
+
+  .button-primary:hover {
+    @apply bg-primary text-on-dark;
+  }
+
+  .button-secondary {
+    @apply bg-transparent text-on-light;
+    padding: var(--spacing-sm) 20px;
+    border: 1px solid var(--color-on-light);
+  }
+
+  .button-tertiary {
+    @apply bg-primary text-on-dark;
+    padding: var(--spacing-sm) 20px;
+    border: 0;
+  }
+
+  .hero-band {
+    @apply bg-canvas-light text-on-light text-display-xl;
+    border-radius: var(--radius-none);
+    padding: var(--spacing-3xl) var(--spacing-2xl);
+  }
+
+  .tile-game-pass,
+  .tile-product,
+  .tile-feature {
+    @apply text-heading-lg;
+    border-radius: var(--radius-none);
+    padding: var(--spacing-lg) var(--spacing-xl);
+    border: 0;
+  }
+
+  .tile-game-pass {
+    @apply bg-primary text-on-dark;
+  }
+
+  .tile-product {
+    @apply bg-surface-elevated text-on-light;
+  }
+
+  .tile-feature {
+    @apply bg-surface-raised text-on-light;
+  }
+
+  .alert-ribbon {
+    @apply bg-alert-bg text-alert-text text-eyebrow-bold uppercase;
+    border-radius: var(--radius-none);
+    padding: var(--spacing-md) var(--spacing-base);
+    border: 0;
+  }
+
+  .eyebrow-tag {
+    @apply bg-alert-bg text-alert-text font-cta text-eyebrow-black uppercase;
+    border-radius: var(--radius-none);
+    padding: var(--spacing-xxs) var(--spacing-md);
+  }
+
+  .feature-icon {
+    @apply bg-primary text-on-dark;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-full);
+    height: 48px;
+    width: 48px;
+  }
+
+  .checklist-icon {
+    @apply bg-transparent text-primary;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-full);
+    height: 16px;
+    width: 16px;
+  }
+
+  .video-fragment-btn {
+    @apply bg-overlay text-on-light;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--color-on-light);
+    border-radius: var(--radius-full);
+    height: 40px;
+    width: 40px;
+    transition: background-color 200ms;
+  }
+
+  .video-fragment-btn:hover {
+    @apply bg-overlay-hover;
+  }
+
+  .text-input {
+    @apply bg-on-dark text-ink text-body-sm;
+    border: 1px solid var(--color-ink-muted);
+    border-radius: var(--radius-none);
+    padding: var(--spacing-md) var(--spacing-base);
+    height: 32px;
+  }
+
+  .footer-band {
+    @apply bg-canvas-black text-ink-muted text-meta-xs;
+    border-radius: var(--radius-none);
+    padding: var(--spacing-xl) var(--spacing-2xl);
+    border: 0;
+  }
+
+  .body-paragraph {
+    @apply bg-transparent text-on-light text-body-lg;
+    border-radius: var(--radius-none);
+    padding: 12px 0 var(--spacing-xxs);
+  }
 }
